@@ -57,21 +57,21 @@ export class AdminSessions {
   }
 
   public async loginWithPassword(username: string, password: string): Promise<AdminLoginResult> {
-    const locked = this.lockout(this.now());
+    const attemptAt = this.now();
+    const locked = this.lockout(attemptAt);
     if (locked) return locked;
+    // Counted before the slow hash: otherwise parallel attempts all pass the check above
+    // before the first failure is recorded. A successful sign-in clears it again.
+    this.failures.push(attemptAt);
     const stored = this.credentials?.read() ?? null;
     // Without stored credentials the hash still runs, so timing does not tell either case apart.
     const passwordMatches = stored
       ? await verifyOwnerPassword(password, stored.passwordHash)
       : (await hashOwnerPassword(password), false);
     const usernameMatches = stored !== null && timingSafeEqual(digest(username), digest(stored.username));
-    const now = this.now();
-    if (!passwordMatches || !usernameMatches) {
-      this.failures.push(now);
-      return { status: 'invalid' };
-    }
+    if (!passwordMatches || !usernameMatches) return { status: 'invalid' };
     this.failures = [];
-    return { status: 'ok', session: this.createSession(now) };
+    return { status: 'ok', session: this.createSession(this.now()) };
   }
 
   /** Sets the owner's username and password and signs out every other session. */
