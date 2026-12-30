@@ -80,7 +80,7 @@ When `DEALIO_ADMIN_TOKEN` is set, `src/admin/admin-panel.ts` starts a `node:http
 
 The production deployment uses a pinned Linux machine identity and an application-ID process lock, in addition to the database lock. The application lock is shared across database paths under the same OS user. This is a single-host safeguard, not a distributed lease guarantee.
 
-Azure Blob leasing (`src/application/azure-lease.ts`) is implemented but **not provisioned**: startup would acquire a lease, renewal uncertainty would disconnect Discord, and orderly shutdown would release it after disconnect. The project uses no paid cloud resources, so the single-host safeguard is what protects production today.
+An Azure Blob lease across hosts was implemented once but never provisioned, because the project uses no paid cloud resources; it was removed. The single-host safeguard is what protects production.
 
 ### Operations outside the bot process
 

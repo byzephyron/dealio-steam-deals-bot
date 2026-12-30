@@ -125,9 +125,11 @@ describe('production host boundary', () => {
     expect(() => loadEnvironment(config, () => { throw new Error('machine identity unavailable'); }))
       .toThrow('machine identity unavailable');
   });
-  it('retains cloud lease configuration and blocks the production app in development', () => {
-    expect(loadEnvironment({ ...production, AZURE_LEASE_CONTAINER_URL: 'https://example.blob.core.windows.net/locks' }))
-      .toMatchObject({ production: true, azureLeaseContainerUrl: 'https://example.blob.core.windows.net/locks' });
+  it('does not accept the removed Azure lease setting in place of the pinned machine', () => {
+    expect(() => loadEnvironment({ ...production, AZURE_LEASE_CONTAINER_URL: 'https://example.blob.core.windows.net/locks' }))
+      .toThrow('Production requires');
+  });
+  it('blocks the production app in development', () => {
     expect(() => loadEnvironment({ ...validEnvironment, DISCORD_CLIENT_ID: '1540325119690412172' }))
       .toThrow('Development must use a separate Discord application');
     // .env.example leaves the variable empty; that must not switch the guard off.
