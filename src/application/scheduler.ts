@@ -255,6 +255,7 @@ export class WishlistScheduler {
     let checkedGames = 0;
     let steamItemErrors = 0;
     let unknownPrices = 0;
+    let staleDetails = 0;
     let unavailableCount = 0;
     let dmSent = 0;
     let dmFailed = 0;
@@ -275,6 +276,7 @@ export class WishlistScheduler {
             checkedGames += result.checkedCount;
             steamItemErrors += result.failedItems.length;
             unknownPrices += result.unknownPriceCount;
+            staleDetails += result.wishlistItems.filter((item) => item.detailsStale).length;
             const delivery = await this.options.notificationService.deliverPending(
               user.discordUserId,
             );
@@ -327,7 +329,7 @@ export class WishlistScheduler {
       `Run completed: users=${users.length} completed=${completedCount} errors=${errorCount} `
       + `durationMs=${Math.max(0, this.now().getTime() - runStartedMs)} checkedGames=${checkedGames} `
       + `steamItemErrors=${steamItemErrors} unknownPrices=${unknownPrices} `
-      + `unavailable=${unavailableCount} dmSent=${dmSent} dmFailed=${dmFailed} hiddenNotices=${hiddenNoticesSent}.`,
+      + `unavailable=${unavailableCount} dmSent=${dmSent} dmFailed=${dmFailed} hiddenNotices=${hiddenNoticesSent} staleDetails=${staleDetails}.`,
     );
     const completedMs = this.now().getTime();
     this.lastRun = {

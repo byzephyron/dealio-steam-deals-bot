@@ -34,6 +34,13 @@ describe('operational metrics report', () => {
     expect(JSON.stringify(report)).not.toContain('private user');
   });
 
+  it('reads the scan line with the counters the scheduler appends to it', () => {
+    const report = summarizeOperationalLogs([
+      'Run completed: users=2 completed=2 errors=0 durationMs=900 checkedGames=30 steamItemErrors=0 unknownPrices=0 unavailable=0 dmSent=1 dmFailed=0 hiddenNotices=0 staleDetails=4.',
+    ]);
+    expect(report.scans).toMatchObject({ runs: 1, users: 2, checkedGames: 30, dmSent: 1 });
+  });
+
   it('returns null percentiles when no usable samples exist', () => {
     const report = summarizeOperationalLogs(['unrelated line', '[discord-metric] {}']);
     expect(report.acknowledgements).toMatchObject({ count: 0, p95AgeMs: null });

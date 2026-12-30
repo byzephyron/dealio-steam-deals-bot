@@ -75,6 +75,8 @@ export interface StoreFacts {
 export interface WishlistItem {
   readonly headerImageUrl?: string;
   readonly storeFacts?: StoreFacts;
+  /** Steam did not return the details this time: the name and artwork are from an earlier read. */
+  readonly detailsStale?: true;
   /** Present only while the game is not released yet. */
   readonly upcoming?: UpcomingRelease;
   readonly priceObservedAt?: string;
@@ -85,6 +87,9 @@ export interface WishlistItem {
   readonly price: SalePrice | null;
   readonly onSale: boolean | null;
 }
+
+/** What an earlier read knows about a game, used when Steam returns its price but not its details. */
+export type KnownGameDetails = Pick<WishlistItem, 'name' | 'headerImageUrl' | 'storeFacts'>;
 
 export interface WishlistItemError {
   readonly appId: number;

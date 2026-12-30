@@ -2,9 +2,11 @@ import { createSaleKey } from '../domain/sale.js';
 import {
   SteamWishlistError,
   isTransientItemError,
+  type KnownGameDetails,
   type WishlistItem,
   type WishlistItemError,
 } from '../domain/steam.js';
+import type { UserConfig } from '../domain/user-config.js';
 import type { NotificationCandidate } from '../domain/wishlist-state.js';
 import type { StoreCountryCode } from '../domain/store-country.js';
 import { CheckStateRepository } from '../persistence/check-state-repository.js';
@@ -104,6 +106,23 @@ export class CheckService {
     return this.checkExclusive(discordUserId, source, runOptions);
   }
 
+  /** Game details from the last stored read, which survives a restart. */
+  private knownDetails(config: UserConfig): ReadonlyMap<number, KnownGameDetails> {
+    try {
+      const snapshot = this.wishlistStateRepository.assistant.snapshot(config);
+      const sameLanguage = snapshot?.language === config.language;
+      return new Map(snapshot?.items.map(({ appId, name, headerImageUrl, storeFacts }) => [appId, {
+        name,
+        ...(headerImageUrl ? { headerImageUrl } : {}),
+        // The review summary is text in the snapshot's language.
+        ...(storeFacts && sameLanguage ? { storeFacts } : {}),
+      }]));
+    } catch (_error: unknown) {
+      // Optional context: an unreadable snapshot must not fail the check.
+      return new Map();
+    }
+  }
+
   private async checkExclusive(
     discordUserId: string,
     source: 'manual' | 'automatic',
@@ -156,6 +175,7 @@ export class CheckService {
         config.steamId64,
         config.storeCountryCode,
         config.language,
+        () => this.knownDetails(config),
       );
     } catch (error: unknown) {
       const completedAt = this.now().toISOString();

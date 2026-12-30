@@ -1,5 +1,7 @@
 import {
   SteamWishlistError,
+  isTransientItemError,
+  type KnownGameDetails,
   type SteamWishlistResult,
   type WishlistItem,
 } from '../domain/steam.js';
@@ -239,10 +241,15 @@ export class SteamClient {
     await this.getWishlistEntries(steamId64);
   }
 
+  /**
+   * `loadKnownDetails` gives the details of an earlier read. It is called at most once,
+   * and only when Steam returned a game's price but could not return its details.
+   */
   public async getWishlistWithErrors(
     steamId64: string,
     storeCountryInput: StoreCountryCode,
     language: Language,
+    loadKnownDetails?: () => ReadonlyMap<number, KnownGameDetails>,
   ): Promise<SteamWishlistResult> {
     const storeCountryCode = parseStoreCountryCode(storeCountryInput);
     if (!storeCountryCode || !isLanguage(language)) {
@@ -253,16 +260,38 @@ export class SteamClient {
     }
     const wishlistEntries = await this.getWishlistEntries(steamId64);
     const appIds = [...new Set(wishlistEntries.map((entry) => entry.appId))];
+    const metadataSource = this.metadataSource(storeCountryCode, language);
     const [metadata, prices] = await Promise.all([
-      this.loadBatched(appIds, this.metadataSource(storeCountryCode, language)),
+      this.loadBatched(appIds, metadataSource),
       this.loadBatched(appIds, this.priceSource(storeCountryCode)),
     ]);
+    let knownDetails: ReadonlyMap<number, KnownGameDetails> | undefined;
 
     const items: WishlistItem[] = [];
     const errors: SteamWishlistResult['errors'] = [];
     for (const entry of wishlistEntries) {
       const details = metadata.get(entry.appId)!;
       const priced = prices.get(entry.appId)!;
+      // A confirmed price must reach the alert rules even when the details request fails.
+      // "Not sold here" and "removed" are answers about the game, not failures.
+      if ('error' in details && !('error' in priced) && priced.value && isTransientItemError(details.error)) {
+        const cached = metadataSource.cache.entries.get(metadataSource.key(entry.appId))?.lookup;
+        const known = cached && 'value' in cached
+          ? cached.value
+          : (knownDetails ??= loadKnownDetails?.() ?? new Map()).get(entry.appId);
+        if (known) {
+          items.push({
+            appId: entry.appId,
+            priceObservedAt: priced.observedAt,
+            ...earlierDetails(known),
+            priority: entry.priority,
+            dateAdded: entry.dateAdded,
+            price: priced.value,
+            onSale: priced.value.discountPercent > 0,
+          });
+          continue;
+        }
+      }
       if ('error' in details || 'error' in priced) {
         const error = 'error' in details ? details.error : (priced as { error: SteamWishlistError }).error;
         errors.push({ appId: entry.appId, code: error.code });
@@ -614,6 +643,17 @@ export class SteamClient {
       }
     }
   }
+}
+
+/** Earlier details without the sale end, which may belong to a previous sale. */
+function earlierDetails(known: KnownGameDetails): KnownGameDetails & { readonly detailsStale: true } {
+  const { saleEndsAt: _saleEndsAt, ...storeFacts } = known.storeFacts ?? {};
+  return {
+    name: known.name,
+    ...(known.headerImageUrl ? { headerImageUrl: known.headerImageUrl } : {}),
+    ...(Object.keys(storeFacts).length > 0 ? { storeFacts } : {}),
+    detailsStale: true,
+  };
 }
 
 const freePrice = {
