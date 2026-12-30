@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/byzephyron/dealio-steam-deals-bot/releases/latest"><img src="https://img.shields.io/badge/S%C3%BCr%C3%BCm-v1.0.0-8B5CF6?style=flat-square" alt="Sürüm v1.0.0"></a>
+  <a href="https://github.com/byzephyron/dealio-steam-deals-bot/releases/latest"><img src="https://img.shields.io/badge/S%C3%BCr%C3%BCm-v1.1.0-8B5CF6?style=flat-square" alt="Sürüm v1.1.0"></a>
   <a href="#icerikte-neler-var"><img src="https://img.shields.io/badge/Diller-TR_%C2%B7_EN_%C2%B7_DE_%C2%B7_FR-2980B9?style=flat-square" alt="Diller: Türkçe, İngilizce, Almanca, Fransızca"></a>
   <a href="#discordda-basla"><img src="https://img.shields.io/badge/Kurulum-Steam_%C5%9Fifresi_gerekmez-238636?style=flat-square" alt="Kurulum: Steam şifresi gerekmez"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Lisans-MIT-2980B9?style=flat-square" alt="MIT lisansı"></a>
@@ -56,7 +56,7 @@ Her oyun için ayrı hedef belirleyebilir ya da tüm listene tek bir indirim eş
   </tr>
 </table>
 
-<sub>6 Ekim 2026 tarihli gerçek Discord ekranları; arayüz dili İngilizce, mağaza Türkiye. Gösterilen DM bir test bildirimidir ve gerçek bildirimle aynı düzeni kullanır. Fiyatlar Steam’den gelir ve zamanla değişir.</sub>
+<sub>Üç panel, 6 Ekim 2026 tarihli gerçek Discord ekranlarıdır; arayüz dili İngilizce, mağaza Türkiye. Ana sayfaya o günden sonra birkaç buton daha eklendi. DM, 9 Ekim 2026’da ABD mağazasındaki gerçek bir indirimin Dealio’nun kendi bildirim düzeniyle çizilmiş hâlidir. Fiyatlar Steam’den gelir ve zamanla değişir.</sub>
 
 <a name="icerikte-neler-var"></a>
 
@@ -72,11 +72,16 @@ Her oyun için ayrı hedef belirleyebilir ya da tüm listene tek bir indirim eş
 - 🔔 **Bildirimler senin zamanında.** Tespit edilince, sessiz saatlerle ya da günlük özet olarak. Bekleyen bildirimler gönderilmeden önce yeniden kontrol edilir.
 - 📬 **Bildirimini takip et.** Bekleyen ve gönderilen DM’leri gör; mesaj alamıyorsan test bildirimiyle kontrol et.
 - 👤 **Baştan başlamadan hesap değiştir.** Steam hesabını ⚙️ Ayarlar’dan değiştir; genel indirim oranın, bildirim zamanlaman, dilin ve takip durumun aynı kalır.
+- 💌 **Arkadaşına kolayca öner.** 🏠 Ana sayfadaki **Arkadaşına öner**, kopyalayabileceğin hazır bir mesaj verir. Dealio bunu senin yerine göndermez.
 - 🌍 **Türkçe, İngilizce, Almanca ya da Fransızca.** Kurulum, paneller ve bildirimler dört dilde; her dilde Steam’in kendi terimleriyle (ör. istek listesi).
 
 <a name="son-gelismeler"></a>
 
 ## ✨ Son gelişmeler
+
+> **30 Aralık 2026 · v1.1.0: daha az tekrar, daha net yardım**
+>
+> Steam kısa süreliğine eski fiyatı gösterdiğinde aynı indirim için artık ikinci kez bildirim gelmiyor. Steam istek listeni gizlerse Dealio hangi gizlilik ayarlarını değiştireceğini gösteriyor, formu yeniden doldurmadan kurulumu tekrar denemeni sağlıyor ve takip ettiği bir liste sonradan gizlenirse sana tek bir DM gönderiyor. Duraklattığın takip, Steam hesabını değiştirdiğinde de duraklatılmış kalıyor. Ayrıca `/help` komutu, Ana sayfada 💌 Arkadaşına öner butonu ve özel ticket açabileceğin bir [destek sunucusu](https://dsc.gg/dealiosupport) var. [v1.1.0 sürüm notları →](https://github.com/byzephyron/dealio-steam-deals-bot/releases/tag/v1.1.0)
 
 > **31 Ekim 2026 · Artık top.gg’de**
 >
@@ -159,6 +164,8 @@ Test mesajı geliyor ama indirim bildirimi gelmiyorsa `/dealio` → ⚙️ Ayarl
 <summary><strong>Steam profilim bulundu ama wishlist’im açılmıyor. Neden?</strong></summary>
 
 Profil bağlantısının doğru olduğundan ve wishlist’inin dışarıdan görülebildiğinden emin ol. Bunu Steam hesabına giriş yapmadığın bir tarayıcı penceresinde kendi wishlist bağlantını açarak kontrol edebilirsin; profilin görünmesi tek başına yeterli olmayabilir.
+
+Kurulum sırasında Dealio, Steam’de değiştirmen gereken iki gizlilik ayarını gösterir. İkisini de herkese açık yaptıktan sonra **Açtım, tekrar dene**’ye bas; profilini yeniden girmen gerekmez. Dealio’nun takip ettiği bir liste sonradan gizlenirse aynı çözümü anlatan tek bir DM gelir.
 
 Steam gizlilik ayarlarını değiştirdiysen biraz bekleyip yeniden dene. Liste dışarıdan açıldığı hâlde Dealio hâlâ okuyamıyorsa Steam geçici olarak yanıt vermiyor olabilir. Tekrar denediğinde de düzelmiyorsa [destek sunucusunda bir ticket aç](https://dsc.gg/dealiosupport); Steam şifreni veya oturum bilgilerini paylaşma.
 
