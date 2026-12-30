@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/byzephyron/dealio-steam-deals-bot/releases/latest"><img src="https://img.shields.io/badge/Release-v1.0.0-8B5CF6?style=flat-square" alt="Release v1.0.0"></a>
+  <a href="https://github.com/byzephyron/dealio-steam-deals-bot/releases/latest"><img src="https://img.shields.io/badge/Release-v1.1.0-8B5CF6?style=flat-square" alt="Release v1.1.0"></a>
   <a href="#whats-inside"><img src="https://img.shields.io/badge/Languages-TR_%C2%B7_EN_%C2%B7_DE_%C2%B7_FR-2980B9?style=flat-square" alt="Languages: Turkish, English, German, French"></a>
   <a href="#start-in-discord"><img src="https://img.shields.io/badge/Setup-no_Steam_password-238636?style=flat-square" alt="Setup: no Steam password"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2980B9?style=flat-square" alt="MIT license"></a>
@@ -56,7 +56,7 @@ Set a different target for each game, or use one discount threshold across your 
   </tr>
 </table>
 
-<sub>Real Discord screenshots from 6 October 2026, with the English UI and the Türkiye Store. The DM shown is a test alert, which uses the same layout as a real one. Prices come from Steam and change over time.</sub>
+<sub>The three panels are real Discord screenshots from 6 October 2026, with the English UI and the Türkiye Store; Home has gained a few buttons since. The DM is a real deal from 9 October 2026 in the United States Store, drawn with Dealio's own alert layout. Prices come from Steam and change over time.</sub>
 
 <a name="whats-inside"></a>
 
@@ -72,11 +72,16 @@ Set a different target for each game, or use one discount threshold across your 
 - 🔔 **Alerts on your schedule.** On detection, with quiet hours, or as a daily digest. Waiting alerts are re-checked before they're sent.
 - 📬 **A record of your alerts.** See pending and sent DMs, and send a test message if delivery isn't working.
 - 👤 **Switch accounts without starting over.** Change your Steam account from ⚙️ Settings; your default discount, alert timing, language and tracking status stay.
+- 💌 **Easy to pass on.** **Tell a friend** on 🏠 Home gives you a ready message to copy. Dealio never sends it for you.
 - 🌍 **Turkish, English, German and French.** Setup, panels and notifications in all four, using Steam's own words for the wishlist in each language.
 
 <a name="latest-updates"></a>
 
 ## ✨ Latest updates
+
+> **30 December 2026 · v1.1.0: fewer repeats, clearer help**
+>
+> When Steam briefly shows an old price, the same sale no longer alerts you twice. If Steam hides your wishlist, Dealio shows which privacy settings to change, lets you retry setup without filling in the form again, and sends one DM if a wishlist it already follows becomes private. Pausing now survives a Steam account change. There's also a `/help` command, a 💌 Tell a friend button on Home, and a [support server](https://dsc.gg/dealiosupport) where you can open a private ticket. [Read the v1.1.0 notes →](https://github.com/byzephyron/dealio-steam-deals-bot/releases/tag/v1.1.0)
 
 > **31 October 2026 · Now on top.gg**
 >
@@ -159,6 +164,8 @@ If the test arrives but a sale alert doesn't, check your notification status in 
 <summary><strong>My Steam profile was found, but my wishlist won't load. Why?</strong></summary>
 
 Check that the profile link is correct and your wishlist is visible to other people. Try opening your wishlist link in a browser window where you aren't signed into Steam; being able to see your profile alone may not be enough.
+
+During setup, Dealio shows the two Steam privacy settings to change. Once both are public, press **I made it public, try again**; you don't need to enter your profile again. If a wishlist Dealio already follows becomes private, it sends you one DM with the same fix.
 
 If you've just changed your Steam privacy settings, give it a moment and try again. If the list opens while signed out but Dealio still can't read it, Steam may be temporarily unavailable. If another attempt doesn't help, [open a ticket in the support server](https://dsc.gg/dealiosupport). Please don't share your Steam password or session details.
 
