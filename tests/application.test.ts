@@ -327,7 +327,7 @@ describe('user configuration', () => {
     const firstRegionalCheck = await services.checkService.check('discord-user');
     expect(firstRegionalCheck).toMatchObject({ status: 'success', notificationCandidates: [] });
     expect(steamClient.getWishlistWithErrors)
-      .toHaveBeenCalledWith('76561198000000000', 'DE', 'en');
+      .toHaveBeenCalledWith('76561198000000000', 'DE', 'en', expect.any(Function));
     expect(services.wishlistStateRepository.findByDiscordUserAndAppId('discord-user', 10, 2))
       .toMatchObject({
         storeCountryCode: 'DE',

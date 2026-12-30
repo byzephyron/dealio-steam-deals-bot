@@ -60,7 +60,7 @@ export function summarizeOperationalLogs(lines) {
       continue;
     }
 
-    const scan = line.match(/Run completed: users=(\d+) completed=(\d+) errors=(\d+) durationMs=(\d+) checkedGames=(\d+) steamItemErrors=(\d+) unknownPrices=(\d+) unavailable=(\d+) dmSent=(\d+) dmFailed=(\d+)\./);
+    const scan = line.match(/Run completed: users=(\d+) completed=(\d+) errors=(\d+) durationMs=(\d+) checkedGames=(\d+) steamItemErrors=(\d+) unknownPrices=(\d+) unavailable=(\d+) dmSent=(\d+) dmFailed=(\d+)(?: \w+=\d+)*\./);
     if (scan) {
       const fields = [
         'users', 'completed', 'errors', 'durationMs', 'checkedGames',

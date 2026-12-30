@@ -34,6 +34,7 @@ function successResult() {
     notificationCandidates: [],
     failedItems: [],
     unknownPriceCount: 0,
+    wishlistItems: [],
   };
 }
 
@@ -117,6 +118,9 @@ describe('WishlistScheduler', () => {
         nowMs += 1_250;
         return {
           ...successResult(), checkedCount: 3,
+          wishlistItems: [{
+            appId: 20, name: 'Game', priority: null, dateAdded: null, price: null, onSale: null, detailsStale: true,
+          }],
           failedItems: [{ appId: 10, code: 'STEAM_UPSTREAM_ERROR' }],
         };
       }),
@@ -131,6 +135,7 @@ describe('WishlistScheduler', () => {
     expect(messages).toContain('durationMs=1250');
     expect(messages).toContain('checkedGames=3');
     expect(messages).toContain('steamItemErrors=1');
+    expect(messages).toContain('staleDetails=1');
     expect(messages).not.toContain('sensitive-user-id');
   });
 

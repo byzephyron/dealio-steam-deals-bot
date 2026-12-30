@@ -86,7 +86,7 @@ describe('InitialWishlistSummaryService', () => {
     });
 
     expect(steamClient.getWishlistWithErrors)
-      .toHaveBeenCalledWith('76561198000000000', 'US', 'en');
+      .toHaveBeenCalledWith('76561198000000000', 'US', 'en', expect.any(Function));
     expect(services.sender.sendInitialSummary).toHaveBeenCalledWith(expect.objectContaining({
       discordUserId: 'discord-user',
       storeCountryCode: 'US',
