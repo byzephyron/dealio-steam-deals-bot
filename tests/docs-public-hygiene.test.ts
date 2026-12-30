@@ -52,16 +52,6 @@ describe('public site hygiene', () => {
     expect(read('docs/index.html')).toContain('<html lang="en">');
   });
 
-  it('keeps the hosting header policy for open.html in step with its inline script', () => {
-    const script = /<script>([\s\S]*?)<\/script>/.exec(read('docs/open.html'))![1]!;
-    const hash = createHash('sha256').update(script).digest('base64');
-    const config = JSON.parse(read('docs/staticwebapp.config.json')) as {
-      routes: Array<{ route: string; headers?: Record<string, string> }>;
-    };
-    const route = config.routes.find((entry) => entry.route === '/open.html');
-    expect(route?.headers?.['Content-Security-Policy']).toContain(`script-src 'sha256-${hash}'`);
-  });
-
   it('publishes no addresses, secrets or private contacts', () => {
     for (const path of [...pages.map((page) => `docs/${page}`), 'README.md', 'README.tr.md', 'docs/admin-panel.tr.md']) {
       const text = read(path);
@@ -93,7 +83,6 @@ describe('public site hygiene', () => {
     expect(read('docs/privacy.html')).not.toContain('repository remains private');
     expect(read('docs/privacy-tr.html')).not.toContain('repo özel kalır');
     expect(read('docs/development.md')).not.toContain('repository is private');
-    expect(read('deploy/azure/README.tr.md')).not.toContain('repo özel kalır');
   });
 
   it('links the renamed GitHub account, whose old Pages URLs return 404', () => {

@@ -14,7 +14,6 @@ export interface EnvironmentConfig {
   /** Posts the server count to the top.gg listing; absent keeps it off. */
   readonly topggToken?: string;
   readonly dealioBannerUrl?: string;
-  readonly azureLeaseContainerUrl?: string;
   readonly production?: boolean;
   /** The owner's admin panel; absent unless DEALIO_ADMIN_TOKEN is set. */
   readonly adminPanel?: AdminPanelConfig;
@@ -153,12 +152,11 @@ export function loadEnvironment(
 
   const support = supportConfig(environment);
 
-  if (environment.DEALIO_PRODUCTION === 'true' && !environment.AZURE_LEASE_CONTAINER_URL) {
-    // Explicit single-host rollout while cloud resources await credit verification.
-    // Copying this configuration to a different machine must not start a gateway.
+  if (environment.DEALIO_PRODUCTION === 'true') {
+    // Production runs on one pinned host. Copying this configuration to a different machine must not start a gateway.
     const expectedMachineId = environment.DEALIO_SINGLE_HOST_MACHINE_ID?.trim();
     if (!expectedMachineId || !/^[a-f0-9]{32}$/.test(expectedMachineId)) {
-      throw new Error('Production requires AZURE_LEASE_CONTAINER_URL or an explicit DEALIO_SINGLE_HOST_MACHINE_ID');
+      throw new Error('Production requires an explicit DEALIO_SINGLE_HOST_MACHINE_ID');
     }
     if (readMachineId() !== expectedMachineId) {
       throw new Error('Single-host production is restricted to its pinned machine');
@@ -169,7 +167,6 @@ export function loadEnvironment(
     && environment.DISCORD_CLIENT_ID === (environment.PRODUCTION_DISCORD_CLIENT_ID?.trim() || '1540325119690412172'))
     throw new Error('Development must use a separate Discord application');
   return {
-    ...(environment.AZURE_LEASE_CONTAINER_URL ? {azureLeaseContainerUrl:environment.AZURE_LEASE_CONTAINER_URL}:{}),
     ...(environment.DEALIO_PRODUCTION === 'true' ? {production:true}:{}),
     discordToken: requiredValue(environment, 'DISCORD_TOKEN'),
     discordClientId,

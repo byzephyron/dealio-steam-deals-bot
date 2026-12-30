@@ -42,9 +42,9 @@ Yeni sürüm dağıtıldıktan sonra, üretim sunucusunda şu iki salt okunur ko
 
 ```bash
 journalctl -u dealio --since '7 days ago' -o cat --no-pager | npm run metrics:report
-npm run monitor:preview
+node scripts/health-ping.mjs --preview
 ```
 
-İlk komut kimliksiz Discord ilk yanıt sürelerinin p95 değerini, üç saniyeyi aşan yanıt sayısını, otomatik tarama sürelerini ve hata sayılarını, aday kaydından Discord'un kabul ettiği DM'ye kadar süreyi özetler. Teslimat sayıları `immediate`, `quiet` ve `digest` olarak ayrılır; `immediate` p95 değeri sessiz saat ve günlük özet teslimatlarını içermez. Sınıflandırma teslimat anındaki tercihe göre yapılır; kullanıcı bekleme sırasında tercih değiştirirse önceki bekleme nedeni bu günlükte korunmaz. İkinci komut mevcut sağlık, son başarılı tarama, bekleyen kuyruk ve yedek yaşını gösterir. `null` yüzdelik, geçerli örnek bulunmadığı anlamına gelir; başarı olarak yorumlanmaz. Yeni günlük biçiminden önceki kayıtlar rapora dahil edilmez.
+İlk komut kimliksiz Discord ilk yanıt sürelerinin p95 değerini, üç saniyeyi aşan yanıt sayısını, otomatik tarama sürelerini ve hata sayılarını, aday kaydından Discord'un kabul ettiği DM'ye kadar süreyi özetler. Teslimat sayıları `immediate`, `quiet` ve `digest` olarak ayrılır; `immediate` p95 değeri sessiz saat ve günlük özet teslimatlarını içermez. Sınıflandırma teslimat anındaki tercihe göre yapılır; kullanıcı bekleme sırasında tercih değiştirirse önceki bekleme nedeni bu günlükte korunmaz. İkinci komut bot sağlığı, son tarama veya bekleyen kuyrukta sorun varsa bunu listeler; dışarıya sinyal göndermez. Yedeğin yaşı Healthchecks'ten izlenir. `null` yüzdelik, geçerli örnek bulunmadığı anlamına gelir; başarı olarak yorumlanmaz. Yeni günlük biçiminden önceki kayıtlar rapora dahil edilmez.
 
 Discord ilk yanıtı üç saniyenin altında kalmalıdır; canlı hedef p95 için iki saniyenin altıdır. Tespitten anlık DM teslimine p95 için beş dakika hedeflenir. Bu değerler ölçülüp karşılanmadan hız iddiası yayımlanmaz. Adaydan DM'ye süre, Steam'de indirim başladığı andan taramaya kadar geçen süreyi içermez. Günlük özet ve sessiz saatler nedeniyle bekletilen bildirimler ayrı değerlendirilir.

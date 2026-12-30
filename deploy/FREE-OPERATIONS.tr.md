@@ -4,8 +4,7 @@ Bu dosya kurulum ve kurtarma talimatıdır.
 
 ## Sınırlar ve maliyet
 
-Mevcut VM dışında ücretli kaynak açılmaz. Azure birleşik Bicep şablonu bu
-kurulumda kullanılmaz.
+Mevcut VM dışında ücretli kaynak açılmaz.
 
 ### Azure aboneliği (7 Ekim 2026'da portaldan okundu)
 
@@ -108,6 +107,17 @@ bağlantısını açar. Gizlilik/koşullar/yardım HTTPS bağlantıları ve Disc
 uygulama bağlantıları ayrıca doğrulanır; yayın kapısında kanıtlar gerçek
 denemeler yapılmadan geçti işaretlenmez.
 
+### Yayın kapısı kanıtı
+
+`npm run release:check -- /path/to/evidence.json` için `release-evidence.example.json`
+dosyasını kopyalayın; bütün kapılar varsayılan olarak başarısızdır. Her `evidence`
+alanı, ana kanıt dosyasına göre çözülen bir kayıt JSON dosyasının yoludur (biçim:
+`release-gate-record.example.json`). Kayıtta `schemaVersion: 1`, kapı adı (`gate`),
+aynı tam commit (`commit`), `passed: true`, ISO zaman (`checkedAt`), kısa özet
+(`summary`) ve kayıt dosyasına göre çözülen, boş olmayan en az bir `artifacts`
+dosyası bulunur. Kapı dosya ve commit tutarlılığını denetler; kanıtın gerçekliğini
+insan doğrular. Token, profil kimliği ve kişisel veri kanıta konmaz.
+
 ### Site sağlayıcısı
 
 Azure öğrenci politikası yalnız Switzerland North, Germany West Central,
@@ -120,6 +130,5 @@ write yetkili deploy key, `PUBLIC_PAGES_KNOWN_HOSTS` GitHub'ın TLS ile alınan
 resmî `/meta` SSH anahtarlarıdır. Kullanıcı yedeği bu public depoya gitmez.
 
 Bot günlükleri `LogNamespace=dealio` ve `journald@dealio.conf` ile yedi günlük
-ayrı alana yazılır. Ücretli Azure lease zorunluluğu getiren production örnek
-konfigürasyonu kurulmaz; tek VM süreç kilidi korunur. Önceki sistem günlükleri
+ayrı alana yazılır. Tek VM makine kimliği sabitlemesi ve süreç kilidi korunur. Önceki sistem günlükleri
 sistem politikasına tabidir; diğer servislerin kayıtları silinmez.

@@ -1,7 +1,6 @@
 import { dirname, join } from 'node:path';
 import { SteamWishlistError } from '../domain/steam.js';
 import { nextSteamPriceChange } from '../domain/steam-price-schedule.js';
-import { AzureApplicationLease } from './azure-lease.js';
 import { AssistantService } from './assistant-service.js';
 import { safeLogger } from './safe-logger.js';
 import 'dotenv/config';
@@ -114,7 +113,6 @@ export async function startBot(
   }
 
   let runtime: BotRuntime | null = null;
-  let cloudLease: AzureApplicationLease | null = null;
   let handleStartupAbort: (() => void) | null = null;
   try {
     const userConfigRepository = new UserConfigRepository(database);
@@ -356,7 +354,6 @@ export async function startBot(
     if (topggStats) client.once('clientReady', () => topggStats.start());
     runtime = new BotRuntime(scheduler, client, database, {
       taskTracker,
-      afterDisconnect: async()=>{await cloudLease?.stop();},
       processLock,
       additionalSchedulers: [notificationRetryScheduler,{
         stop: async () => { clearInterval(retentionTimer); },
@@ -410,16 +407,6 @@ export async function startBot(
       },
     });
 
-    if(environment.azureLeaseContainerUrl) cloudLease = await AzureApplicationLease.forApplication(
-      environment.azureLeaseContainerUrl,environment.discordClientId,()=>{
-        applicationAbortController.abort();
-        void client.destroy();
-        health?.markFailed();
-        // Finish cooperative cleanup, then let systemd's on-failure policy recover.
-        process.exitCode=1;
-        if(options.nodePidPath) writeFileSync(join(dirname(options.nodePidPath),'shutdown.request'),String(process.pid));
-        else void startedRuntime.stop().catch(error=>safeLogger.error('Shutdown after lease loss failed',error));
-      });
     await adminPanel?.start();
     // Announcements need the REST token that login sets.
     if (broadcastService) client.once('clientReady', () => broadcastService.start());
@@ -459,7 +446,6 @@ export async function startBot(
     if (runtime) {
       await runtime.stop();
     } else {
-      await cloudLease?.stop();
       database.close();
       try {
         processLock.release();

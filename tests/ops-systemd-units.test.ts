@@ -2,9 +2,9 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-const units = ['deploy', join('deploy', 'azure')].flatMap((directory) => readdirSync(directory)
+const units = readdirSync('deploy')
   .filter((file) => file.endsWith('.service'))
-  .map((file) => join(directory, file)));
+  .map((file) => join('deploy', file));
 
 function serviceSettings(path: string): Map<string, string> {
   const settings = new Map<string, string>();
@@ -22,7 +22,7 @@ function serviceSettings(path: string): Map<string, string> {
 
 describe('systemd units', () => {
   it('finds every Dealio service unit', () => {
-    expect(units.length).toBeGreaterThanOrEqual(5);
+    expect(units.length).toBeGreaterThanOrEqual(2);
   });
 
   it.each(units)('%s runs unprivileged with a read-only system and no kernel access', (path) => {
