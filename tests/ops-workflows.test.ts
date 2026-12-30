@@ -43,4 +43,12 @@ describe('GitHub Actions workflows', () => {
     }
     expect(text).toMatch(/timeout-minutes: \d+/);
   });
+
+  it('audits dependencies on a schedule without blocking pull requests', () => {
+    const audit = workflows.find(({ file }) => file === 'dependency-audit.yml')!.text;
+    expect(audit).toMatch(/^ {2}schedule:\n {4}- cron: /m);
+    expect(audit).not.toMatch(/^ {2}(?:push|pull_request):/m);
+    expect(audit).toMatch(/run: npm audit --package-lock-only$/m);
+    expect(audit).not.toContain('continue-on-error');
+  });
 });
